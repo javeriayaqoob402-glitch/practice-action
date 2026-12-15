@@ -1,0 +1,28 @@
+
+name: Python Run and Cat
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  python-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Show Python Code using CAT
+        run: cat app.py
+
+      - name: Run Python Code
+        run: python app.py
