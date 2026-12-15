@@ -1,5 +1,5 @@
 
-name: Python Run and Cat
+name: Check Repository Secret
 
 on:
   push:
@@ -9,20 +9,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  python-job:
+  check-secret:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Show Python Code using CAT
-        run: cat app.py
-
-      - name: Run Python Code
-        run: python app.py
+      - name: Check Secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "SUCCESS: Secret is available!"
+          else
+            echo "FAIL: Secret is missing!"
+            exit 1
+          fi
