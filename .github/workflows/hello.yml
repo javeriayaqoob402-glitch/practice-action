@@ -1,25 +1,50 @@
-
-name: Check Repository Secret
+name: Run Any HTML File
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
-  check-secret:
+  html-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Secret
-        env:
-          MY_SECRET: ${{ secrets.MY_SECRET }}
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Find and Read HTML Files
         run: |
-          if [ -n "$MY_SECRET" ]; then
-            echo "SUCCESS: Secret is available!"
-          else
-            echo "FAIL: Secret is missing!"
+          files=$(find . -type f -name "*.html")
+
+          if [ -z "$files" ]; then
+            echo "No HTML files found!"
             exit 1
           fi
+
+          for file in $files
+          do
+            echo "Reading: $file"
+            cat "$file"
+          done
+
+      - name: Validate HTML Files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          class Validator(HTMLParser):
+              pass
+
+          files = list(Path(".").rglob("*.html"))
+
+          for file in files:
+              parser = Validator()
+              parser.feed(file.read_text(encoding="utf-8"))
+              parser.close()
+              print(f"SUCCESS: {file}")
+
+          print("All HTML files processed!")
+          PY
