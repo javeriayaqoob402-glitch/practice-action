@@ -15,9 +15,9 @@ jobs:
     steps:
       - name: Check Secret
         env:
-          MY_SECRET: ${{ secrets.MY_SECRET }}
+          MY_SECRET: ${{ secrets.JAVERIA_SECRET }}
         run: |
-          if [ -n "$MY_SECRET" ]; then
+          if [ -n "$JAVERIA_SECRET" ]; then
             echo "SUCCESS: Secret is available!"
           else
             echo "FAIL: Secret is missing!"
