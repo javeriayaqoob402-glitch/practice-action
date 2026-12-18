@@ -1,4 +1,4 @@
-
+k
 name: Secret Key Check
 
 on:
@@ -14,11 +14,12 @@ jobs:
     steps:
       - name: Verify Secret
         env:
-          MY_SECRET: ${{ secrets.SECRET_KEY }}
+          MY_SECRET: ${{ secrets.SECRET_KAY }}
         run: |
-          if [ -n "$SECRET_KAY" ]; then
-            echo "SUCCESS: Secret key is available"
+          if [ -n "$MY_SECRET" ]; then
+            echo "SUCCESS"
           else
-            echo "FAIL: Secret key is empty or unavailable"
+            echo "FAIL"
             exit 1
           fi
+
