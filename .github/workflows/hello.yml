@@ -1,10 +1,11 @@
-k
+
 name: Secret Key Check
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 jobs:
@@ -12,14 +13,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify Secret
+      - name: Check Secret Key
         env:
-          MY_SECRET: ${{ secrets.SECRET_KAY }}
+          SECRET: ${{ secrets.SECRET_KAY }}
         run: |
-          if [ -n "$MY_SECRET" ]; then
-            echo "SUCCESS"
+          if [ -n "$SECRET" ]; then
+            echo "SUCCESS: Secret Key Found!"
           else
-            echo "FAIL"
+            echo "FAIL: Secret Key Not Found!"
             exit 1
           fi
-
