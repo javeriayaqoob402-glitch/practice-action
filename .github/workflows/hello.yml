@@ -1,50 +1,43 @@
-name: Run Any HTML File
+
+name: Run Any Python File
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 jobs:
-  html-job:
+  python-run:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Find and Read HTML Files
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Find and Run All Python Files
         run: |
-          files=$(find . -type f -name "*.html")
+          files=$(find . -type f -name "*.py" \
+            ! -path "./.git/*" \
+            ! -path "./.github/*")
 
           if [ -z "$files" ]; then
-            echo "No HTML files found!"
+            echo "No Python files found!"
             exit 1
           fi
 
           for file in $files
           do
-            echo "Reading: $file"
+            echo "================================"
+            echo "Running Python File: $file"
+            echo "================================"
+
             cat "$file"
+            python "$file"
           done
-
-      - name: Validate HTML Files
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          from html.parser import HTMLParser
-
-          class Validator(HTMLParser):
-              pass
-
-          files = list(Path(".").rglob("*.html"))
-
-          for file in files:
-              parser = Validator()
-              parser.feed(file.read_text(encoding="utf-8"))
-              parser.close()
-              print(f"SUCCESS: {file}")
-
-          print("All HTML files processed!")
-          PY
