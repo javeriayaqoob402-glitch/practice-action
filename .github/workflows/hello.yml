@@ -1,5 +1,5 @@
 
-name: Run Any Python File
+name: Check Secret Key
 
 on:
   push:
@@ -9,35 +9,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  python-run:
+  secret-check:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Find and Run All Python Files
+      - name: Check Secret Key
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: |
-          files=$(find . -type f -name "*.py" \
-            ! -path "./.git/*" \
-            ! -path "./.github/*")
-
-          if [ -z "$files" ]; then
-            echo "No Python files found!"
+          if [ -n "$SECRET_KEY" ]; then
+            echo "SUCCESS: Secret Key is available!"
+          else
+            echo "FAIL: Secret Key is missing!"
             exit 1
           fi
-
-          for file in $files
-          do
-            echo "================================"
-            echo "Running Python File: $file"
-            echo "================================"
-
-            cat "$file"
-            python "$file"
-          done
