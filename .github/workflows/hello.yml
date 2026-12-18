@@ -1,5 +1,5 @@
 
-name: Check Secret Key
+name: Secret Key Check
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  secret-check:
+  check-secret:
     runs-on: ubuntu-latest
 
     steps:
