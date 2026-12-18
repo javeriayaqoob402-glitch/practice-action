@@ -5,21 +5,20 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
-  check-secret:
+  secret-check:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Secret Key
+      - name: Check Repository Secret
         env:
-          SECRET_KEY: ${{ SECRET_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: |
-          if [ -n "$SECRET_KEY" ]; then
-            echo "SUCCESS: Secret Key is available!"
-          else
-            echo "FAIL: Secret Key is missing!"
+          if [ -z "$SECRET_KEY" ]; then
+            echo "FAIL: SECRET_KEY not found!"
             exit 1
+          else
+            echo "SUCCESS: SECRET_KEY found!"
           fi
