@@ -16,7 +16,7 @@ jobs:
         env:
           MY_SECRET: ${{ secrets.SECRET_KEY }}
         run: |
-          if [ -n "$MY_SECRET" ]; then
+          if [ -n "$SECRET_KAY" ]; then
             echo "SUCCESS: Secret key is available"
           else
             echo "FAIL: Secret key is empty or unavailable"
