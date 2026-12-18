@@ -1,5 +1,5 @@
 
-name: Secret Key Check
+name: Secret Key Verification
 
 on:
   push:
@@ -8,17 +8,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  secret-check:
+  check-secret:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Repository Secret
+      - name: Verify Secret Key
         env:
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: |
-          if [ -z "$SECRET_KEY" ]; then
-            echo "FAIL: SECRET_KEY not found!"
-            exit 1
+          if [ -n "$SECRET_KEY" ]; then
+            echo "SUCCESS"
           else
-            echo "SUCCESS: SECRET_KEY found!"
+            echo "FAIL"
+            exit 1
           fi
