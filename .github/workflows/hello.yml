@@ -1,5 +1,5 @@
 
-name: Secret Key Verification
+name: Secret Key Check
 
 on:
   push:
@@ -12,13 +12,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify Secret Key
+      - name: Verify Secret
         env:
-          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          MY_SECRET: ${{ secrets.SECRET_KEY }}
         run: |
-          if [ -n "$SECRET_KEY" ]; then
-            echo "SUCCESS"
+          if [ -n "$MY_SECRET" ]; then
+            echo "SUCCESS: Secret key is available"
           else
-            echo "FAIL"
+            echo "FAIL: Secret key is empty or unavailable"
             exit 1
           fi
