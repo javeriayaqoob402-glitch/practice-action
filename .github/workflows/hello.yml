@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Check Secret Key
         env:
-          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          SECRET_KEY: ${{ SECRET_KEY }}
         run: |
           if [ -n "$SECRET_KEY" ]; then
             echo "SUCCESS: Secret Key is available!"
